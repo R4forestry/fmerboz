@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Données et méthodes · FMERBOZ</title>
+<link rel="stylesheet" href="css/site.css"><link rel="icon" href="img/logos/logo_federation.png">
+</head>
+<body>
+<main style="max-width:960px">
+  <h1>Données, méthodes et limites</h1>
+  <p class="chapo">Toutes les cartes et tous les indicateurs de ce site proviennent des trois atlas réalisés par la FMERBOZ et l'ENFI en décembre 2026. Cette page résume leurs sources et leurs hypothèses.</p>
+
+  <h2>Territoire</h2>
+  <p>14 communes des provinces de Khémisset, Khénifra et El Hajeb (≈ 550 000 ha). La zone d'étude prioritaire, berceau de la race Oulmès-Zaër, couvre les communes d'Oulmès, Boukachmir et Aït Ichou.</p>
+
+  <h2>Sources principales</h2>
+  <table class="donnees">
+    <tr><th>Thème</th><th>Source</th><th>Résolution</th></tr>
+    <tr><td>Limites communales, peuplements forestiers</td><td>Dossier cartographique FMERBOZ, inventaire forestier national (IFN)</td><td>vecteur</td></tr>
+    <tr><td>Fiches espèces des types de peuplement</td><td>Table species_ba_db (recouvrements, hauteurs)</td><td>par type</td></tr>
+    <tr><td>Végétation, NDVI, strates pastorales</td><td>Copernicus Sentinel-2 L2A</td><td>10 à 60 m</td></tr>
+    <tr><td>Pluie mensuelle, SPI, températures</td><td>NASA POWER, réanalyse MERRA-2</td><td>0,5° × 0,625°</td></tr>
+    <tr><td>Relief</td><td>MNT du dossier carto, Copernicus DEM GLO-30</td><td>30 m</td></tr>
+    <tr><td>Occupation du sol</td><td>ESA WorldCover</td><td>10 m</td></tr>
+    <tr><td>Sols</td><td>SoilGrids</td><td>250 m</td></tr>
+    <tr><td>Routes, pistes, oueds</td><td>OpenStreetMap</td><td>vecteur</td></tr>
+    <tr><td>Aires protégées</td><td>WDPA</td><td>vecteur</td></tr>
+    <tr><td>Douars (bâti)</td><td>Overture Maps</td><td>vecteur</td></tr>
+    <tr><td>Services écosystémiques</td><td>Modèles InVEST (carbone, SDR, rendement hydrique, qualité d'habitat)</td><td>30 m</td></tr>
+  </table>
+
+  <h2>Indice de précipitation standardisé (SPI)</h2>
+  <p>Cumuls de pluie sur 3, 6 et 12 mois, ajustés à une loi gamma pour chaque mois calendaire sur la période de référence 1991-2020, puis convertis en écart-type d'une loi normale (McKee et al., 1993). Les séries sont interpolées au centre de chaque commune à partir de la grille MERRA-2. Elles couvrent janvier 1981 au dernier mois publié par NASA POWER et se mettent à jour en relançant le script <code>scripts/01_donnees.py</code>.</p>
+
+  <h2>Offre fourragère et capacité de charge</h2>
+  <ul>
+    <li><b>Ligneux</b> : 8 kg MS consommable par % de recouvrement et par hectare, pondérés par l'accessibilité (hauteur) et l'appétibilité de chaque espèce (0 à 4) ; 0,45 UF/kg MS.</li>
+    <li><b>Herbe</b> : 3 kg MS/ha/mm × 650 mm en plein découvert, réduite sous couvert ; 0,65 UF/kg MS. Dans l'observatoire, l'herbe peut être ajustée au rapport entre la pluie des 12 derniers mois et la normale (borné entre 0,4 et 1,3).</li>
+    <li><b>Glands</b> : 400 kg/ha (chêne vert), 300 (chêne-liège), 250 (chêne zéen) à couvert complet, 50 % consommés ; 0,85 UF/kg MS.</li>
+    <li><b>Bovins</b> : vache Oulmès-Zaër de 300 kg, 0,041 × PV<sup>0,75</sup> × 1,2 ≈ 3,5 UF/j. Les bovins valorisent 30 % du broutage ligneux. La capacité combine l'approche IFN et la productivité primaire nette (Sentinel-2), avec 15 % de forêt mise en défens chaque année.</li>
+    <li><b>Unités sylvopastorales</b> : U1 forêt dense (glandée, arrière-saison), U2 forêt claire (rotation), U3 régénération sensible (défens tournant), U4 matorral (broutage), U5 reboisement (pâturage réglementé).</li>
+  </ul>
+
+  <h2>Limites</h2>
+  <p class="alerte">Les SPI, la NPP, l'offre fourragère et la capacité de charge sont des ordres de grandeur issus de modèles et de données mondiales. Ils seront calés sur les placettes de terrain (protocole FMERBOZ v2). La capacité « théorique maximale » suppose que toutes les ressources sont consommées ; le scénario prudent retient 60 %. Les effectifs réels du cheptel par commune ne sont pas encore disponibles : l'observatoire permet à la fédération de les saisir. Les bâtiments Overture ne couvrent que le nord du territoire et OpenStreetMap est incomplet pour les pistes et les points d'eau.</p>
+
+  <h2>Téléchargements</h2>
+  <ul>
+    <li><a href="telechargements/Atlas_FMERBOZ_Oulmes_v1.0_ecran.pdf" download>Atlas cartographique v1.0 (PDF, 23 Mo)</a></li>
+    <li><a href="telechargements/Atlas_sylvopastoral_FMERBOZ_Oulmes_v1.1_ecran.pdf" download>Atlas sylvopastoral v1.1 (PDF, 11 Mo)</a></li>
+    <li><a href="telechargements/Annexe_services_ecosystemiques_InVEST_v1.0.pdf" download>Annexe services écosystémiques v1.0 (PDF, 14 Mo)</a></li>
+    <li><a href="data/indicateurs_communes.csv" download>Indicateurs par commune (CSV)</a></li>
+  </ul>
+  <p class="note">Les couches SIG complètes (GeoPackage, GeoTIFF, styles QGIS) sont livrées avec les atlas et peuvent être demandées à la fédération.</p>
+</main>
+<script src="js/commun.js"></script>
+</body>
+</html>

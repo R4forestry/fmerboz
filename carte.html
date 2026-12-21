@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carte interactive · FMERBOZ</title>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css"><link rel="stylesheet" href="css/site.css"><link rel="icon" href="img/logos/logo_federation.png">
+</head>
+<body class="page-carte">
+<main>
+<div class="carte-app">
+  <aside class="panneau" id="panneau">
+    <h3 style="margin-top:0">Fond de carte</h3>
+    <select id="fond"><option value="osm">OpenStreetMap</option><option value="sat">Image satellite (Esri)</option><option value="topo">Topographie (OpenTopoMap)</option><option value="aucun">Aucun (hors ligne)</option></select>
+
+    <h3>Communes</h3>
+    <label for="ind-com" style="display:block">Indicateur par commune</label>
+    <select id="ind-com"></select>
+    <div id="fiche"></div>
+
+    <h3>Unités sylvopastorales (IFN)</h3>
+    <select id="ind-uni"></select>
+    <p class="note">4 822 peuplements de l'inventaire forestier, enrichis par l'atlas sylvopastoral. Cliquez sur un peuplement pour sa fiche.</p>
+
+    <h3>Couches raster de l'atlas</h3>
+    <div id="rasters"></div>
+    <label style="display:block;margin-top:6px">Opacité <input type="range" id="opacite" min="0.2" max="1" step="0.05" value="0.75"></label>
+
+    <h3>Repères</h3>
+    <div id="reperes"></div>
+    <div id="wms"></div>
+    <p class="note" style="margin-top:14px">Sources : atlas FMERBOZ – ENFI 2026 (IFN, Sentinel-2, NASA POWER, OpenStreetMap, WDPA, Overture). Valeurs indicatives, à caler sur le terrain.</p>
+  </aside>
+  <div id="carte"></div>
+</div>
+</main>
+<script src="js/commun.js"></script>
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="data/communes.js"></script><script src="data/zone.js"></script><script src="data/unites.js"></script>
+<script src="data/placettes.js"></script><script src="data/routes.js"></script><script src="data/pistes.js"></script>
+<script src="data/oueds.js"></script><script src="data/aires.js"></script><script src="data/douars.js"></script><script src="data/points.js"></script>
+<script src="data/overlays.js"></script>
+<script src="js/config-carte.js"></script>
+<script src="js/carte.js"></script>
+</body>
+</html>

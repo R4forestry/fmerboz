@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FMERBOZ · Forêts, parcours et élevage du plateau d'Oulmès</title>
+<meta name="description" content="Atlas, carte interactive et observatoire pastoral de la Fédération Marocaine des Éleveurs de la Race Bovine Oulmès-Zaër.">
+<link rel="stylesheet" href="css/site.css"><link rel="icon" href="img/logos/logo_federation.png">
+</head>
+<body>
+<main>
+  <section class="hero">
+    <h1>Forêts, parcours et élevage bovin du plateau d'Oulmès</h1>
+    <p>La Fédération Marocaine des Éleveurs de la Race Bovine Oulmès-Zaër met à disposition ses atlas, une carte interactive et un observatoire de la sécheresse, des ressources fourragères et de la charge pastorale sur 14 communes de Khémisset, Khénifra et El Hajeb.</p>
+    <div class="boutons"><a class="btn plein" href="carte.html">Explorer la carte</a><a class="btn contour" href="atlas.html">Feuilleter les atlas</a><a class="btn contour" href="observatoire.html">Ouvrir l'observatoire</a></div>
+  </section>
+
+  <div class="chiffres" id="chiffres"></div>
+
+  <h2>Situation pluviométrique</h2>
+  <div class="etat-spi" id="etat-spi"></div>
+
+  <h2>Explorer</h2>
+  <div class="cartes">
+    <a class="tuile" href="atlas.html#cartographique"><img src="img/atlas/cartographique/planche_25_v.jpg" alt=""><div class="corps"><h3>Atlas cartographique</h3><p>30 planches : relief, climat, sols, forêts, suivi satellitaire, biodiversité et pastoralisme.</p></div></a>
+    <a class="tuile" href="atlas.html#sylvopastoral"><img src="img/atlas/sylvopastoral/planche_SP17_unites_sylvopastorales_v.jpg" alt=""><div class="corps"><h3>Atlas sylvopastoral</h3><p>Offre fourragère, capacité de charge bovine, régénération et unités sylvopastorales U1 à U5.</p></div></a>
+    <a class="tuile" href="atlas.html#services"><img src="img/atlas/services/planche_S13_points_chauds_v.jpg" alt=""><div class="corps"><h3>Services écosystémiques</h3><p>Carbone, érosion, eau et habitats modélisés avec InVEST.</p></div></a>
+    <a class="tuile" href="carte.html"><img src="img/atlas/sylvopastoral/planche_SP15_capacite_bovine_v.jpg" alt=""><div class="corps"><h3>Carte interactive</h3><p>Superposez communes, unités sylvopastorales, placettes, capacité bovine, NDVI et réseau de pistes.</p></div></a>
+    <a class="tuile" href="observatoire.html#spi"><img src="img/atlas/cartographique/planche_11_v.jpg" alt=""><div class="corps"><h3>Observatoire : sécheresse</h3><p>Indice SPI mensuel par commune depuis 1981 (3, 6 et 12 mois).</p></div></a>
+    <a class="tuile" href="observatoire.html#elevage"><img src="img/atlas/sylvopastoral/planche_SP13_offre_totale_UF_v.jpg" alt=""><div class="corps"><h3>Observatoire : fourrage et élevage</h3><p>Offre fourragère par commune et simulateur de charge bovine avec vos effectifs.</p></div></a>
+  </div>
+
+  <h2>À propos</h2>
+  <p class="chapo">Ces travaux ont été réalisés dans le cadre de la convention FMERBOZ – ENFI n°03/2025 par une équipe associant un forestier, un spécialiste en télédétection spatiale et un pastoraliste. Le berceau de la race Oulmès-Zaër (communes d'Oulmès, Boukachmir et Aït Ichou) en constitue la zone d'étude prioritaire.</p>
+  <p class="alerte">Les valeurs présentées (SPI, offre fourragère, capacité de charge) sont des ordres de grandeur issus de modèles et de données mondiales. Elles seront calées sur les relevés des placettes de terrain. Voir <a href="methodes.html">Données et méthodes</a>.</p>
+</main>
+<script src="js/commun.js"></script>
+<script src="data/communes.js"></script>
+<script src="data/spi.js"></script>
+<script src="data/atlas.js"></script>
+<script>
+(function () {
+  var c = FMERBOZ.communes.features.map(function (f) { return f.properties; });
+  var ha = c.reduce(function (s, p) { return s + p.ha; }, 0);
+  var ber = c.filter(function (p) { return p.berceau; });
+  var vozB = ber.reduce(function (s, p) { return s + p.VOZ_total; }, 0);
+  var npl = FMERBOZ.atlas.reduce(function (s, a) { return s + a.planches.length; }, 0);
+  var ch = [[c.length, 'communes couvertes'], [F.fmt(ha / 1000) + ' 000 ha', 'de territoire cartographié'], [npl, 'planches d\'atlas en ligne'],
+    [F.fmt(Math.round(vozB / 100) * 100), 'vaches Oulmès-Zaër : capacité théorique du berceau'], ['15 000', 'têtes : objectif de la convention 2023-2030']];
+  document.getElementById('chiffres').innerHTML = ch.map(function (x) { return '<div class="chiffre"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+  var s = FMERBOZ.spi, z = s.series["Zone d'étude"], d = F.dates(s), i = s.n - 1;
+  var k3 = F.classeSPI(z.SPI3[i]), k12 = F.classeSPI(z.SPI12[i]);
+  document.getElementById('etat-spi').innerHTML =
+    '<div class="pastille" style="background:' + k3.c + '">' + F.fmt(z.SPI3[i], 2) + '</div><div><b>SPI-3 : ' + k3.l + '</b> (pluie des 3 derniers mois, fin ' + F.mois[d[i][1]] + ' ' + d[i][0] + ')</div>' +
+    '<div class="pastille" style="background:' + k12.c + '">' + F.fmt(z.SPI12[i], 2) + '</div><div><b>SPI-12 : ' + k12.l + '</b> (année hydrologique glissante)<br><a href="observatoire.html#spi">Voir l\'historique par commune</a></div>';
+})();
+</script>
+</body>
+</html>

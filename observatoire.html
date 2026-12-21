@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatoire · FMERBOZ</title>
+<link rel="stylesheet" href="css/site.css"><link rel="icon" href="img/logos/logo_federation.png">
+</head>
+<body>
+<main>
+  <h1>Observatoire pastoral</h1>
+  <p class="chapo">Sécheresse, ressources fourragères et charge bovine, commune par commune. Les graphiques se recalculent selon vos choix.</p>
+  <div class="onglets" id="onglets">
+    <button data-id="spi">Sécheresse (SPI)</button><button data-id="fourrage">Productivité fourragère</button><button data-id="elevage">Élevage et charge bovine</button>
+  </div>
+
+  <!-- ===================== SPI ===================== -->
+  <section id="s-spi" hidden>
+    <div class="ctrl">
+      <label>Commune <select id="spi-com"></select></label>
+      <label>Indice <select id="spi-k"><option value="SPI3">SPI-3 (saison)</option><option value="SPI6">SPI-6</option><option value="SPI12" selected>SPI-12 (année)</option></select></label>
+      <label>Période <select id="spi-per"><option value="120">10 dernières années</option><option value="240">20 dernières années</option><option value="0">Depuis 1981</option></select></label>
+      <button class="btn sobre" id="spi-csv">Exporter en CSV</button>
+    </div>
+    <div class="trois" id="spi-kpi" style="margin-bottom:16px"></div>
+    <div class="boite"><h3 id="spi-titre"></h3><div class="graph"><canvas id="g-spi"></canvas></div>
+      <div class="sources">Classes de McKee et al. (1993) : ≤ −2 extrême, ≤ −1,5 sévère, ≤ −1 modérée. <span id="spi-src"></span></div></div>
+    <div class="deux">
+      <div class="boite"><h3>Pluie des 24 derniers mois et normale 1991-2020</h3><div class="graph petit"><canvas id="g-pluie"></canvas></div></div>
+      <div class="boite"><h3>Campagnes les plus sèches (SPI-12 fin août)</h3><div style="max-height:260px;overflow:auto"><table class="donnees" id="spi-annees"></table></div></div>
+    </div>
+    <p class="note">La résolution de MERRA-2 (0,5° × 0,625°) est grossière : les communes voisines ont des SPI proches. Le SPI sera affiné avec les stations de la DGM ou CHIRPS.</p>
+  </section>
+
+  <!-- ===================== FOURRAGE ===================== -->
+  <section id="s-fourrage" hidden>
+    <div class="ctrl">
+      <label>Afficher <select id="f-per"><option value="tout">Les 14 communes</option><option value="berceau">Berceau (Oulmès, Boukachmir, Aït Ichou)</option></select></label>
+      <label><span><input type="checkbox" id="f-pluie" checked> Ajuster l'herbe à la pluie des 12 derniers mois</span></label>
+    </div>
+    <div class="boite"><h3>Offre fourragère des peuplements forestiers (UF / ha / an)</h3><div class="graph"><canvas id="g-offre"></canvas></div>
+      <div class="sources">Ligneux consommables × 0,45 UF/kg MS, herbe × 0,65, glands × 0,85 (atlas sylvopastoral, planches SP10 à SP13). L'ajustement multiplie l'herbe par le rapport pluie des 12 derniers mois / normale, borné entre 0,4 et 1,3 (hypothèse).</div></div>
+    <div class="deux">
+      <div class="boite"><h3>Capacité bovine par type de ressource (vaches OZ)</h3><div class="graph"><canvas id="g-cap"></canvas></div></div>
+      <div class="boite"><h3>Unités sylvopastorales par commune (ha)</h3><div class="graph"><canvas id="g-unites"></canvas></div></div>
+    </div>
+    <div class="boite"><h3>Tableau par commune</h3><div style="overflow:auto"><table class="donnees" id="f-tab"></table></div>
+      <p><a class="btn sobre" href="data/indicateurs_communes.csv" download>Télécharger tous les indicateurs (CSV)</a></p></div>
+  </section>
+
+  <!-- ===================== ÉLEVAGE ===================== -->
+  <section id="s-elevage" hidden>
+    <div class="ctrl">
+      <label>Périmètre <select id="e-per"><option value="berceau">Berceau de la race (3 communes)</option><option value="tout">Les 14 communes</option></select></label>
+      <label>Poids vif d'une vache (kg) : <b id="e-pv-v"></b><input type="range" id="e-pv" min="220" max="450" step="10" value="300"></label>
+      <label>Ressources mobilisées : <b id="e-mob-v"></b><input type="range" id="e-mob" min="20" max="100" step="5" value="60"></label>
+      <label>Forêt mise en défens : <b id="e-def-v"></b><input type="range" id="e-def" min="0" max="40" step="1" value="15"></label>
+      <label><span><input type="checkbox" id="e-pluie" checked> Ajuster à la pluie de l'année</span></label>
+    </div>
+    <div class="trois" id="e-kpi" style="margin-bottom:16px"></div>
+    <div class="boite"><h3>Capacité de charge et effectifs déclarés par commune</h3><div class="graph"><canvas id="g-elev"></canvas></div></div>
+    <div class="boite"><h3>Effectifs du cheptel (à saisir par la fédération)</h3>
+      <p class="note">Saisissez le nombre de bovins Oulmès-Zaër par commune (en têtes). Les valeurs restent enregistrées dans ce navigateur. Exportez-les en CSV pour les partager ou les réimporter.</p>
+      <div style="overflow:auto"><table class="donnees" id="e-tab"></table></div>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sobre" id="e-export">Exporter les effectifs (CSV)</button><label class="btn sobre">Importer un CSV<input type="file" id="e-import" accept=".csv,text/csv" hidden></label><button class="btn sobre" id="e-vider">Effacer les saisies</button></p>
+      <div class="sources">Besoin d'une vache : 0,041 × PV<sup>0,75</sup> × 1,2 UF/j (entretien INRA + 20 % gestation, lactation, déplacements), soit 3,5 UF/j pour 300 kg. Une tête du cheptel = 0,75 vache-équivalent (veaux et génisses inclus). Ressources mobilisées : 100 % = capacité théorique maximale, 60 % = scénario prudent du rapport. Le déficit est exprimé en UF à apporter (1 kg d'orge ≈ 1 UF).</div>
+    </div>
+  </section>
+</main>
+<script src="js/commun.js"></script>
+<script src="lib/chart.umd.js"></script>
+<script src="data/communes.js"></script>
+<script src="data/spi.js"></script>
+<script src="js/observatoire.js"></script>
+</body>
+</html>

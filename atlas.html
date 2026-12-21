@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · FMERBOZ</title>
+<link rel="stylesheet" href="css/site.css"><link rel="icon" href="img/logos/logo_federation.png">
+</head>
+<body>
+<main>
+  <h1>Les atlas du plateau d'Oulmès</h1>
+  <p class="chapo">Trois recueils de planches A3 consultables en ligne et téléchargeables. Cliquez sur une planche pour l'agrandir ; cliquez de nouveau pour la voir en pleine résolution.</p>
+  <div class="onglets" id="onglets"></div>
+  <div id="contenu"></div>
+</main>
+<div class="visionneuse" id="vis" role="dialog" aria-modal="true">
+  <div class="barre"><button id="v-prec" aria-label="Planche précédente">◀</button><button id="v-suiv" aria-label="Planche suivante">▶</button>
+    <span class="titre" id="v-titre"></span><a id="v-tele" download>Télécharger l'image</a><button id="v-fermer" aria-label="Fermer">✕</button></div>
+  <div class="scene" id="v-scene"><img id="v-img" alt=""></div>
+</div>
+<script src="js/commun.js"></script>
+<script src="data/atlas.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>
