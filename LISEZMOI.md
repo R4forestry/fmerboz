@@ -9,7 +9,7 @@ demandent une connexion Internet ; tout le reste fonctionne hors ligne.
 | Page | Contenu |
 |---|---|
 | `index.html` | Accueil : chiffres clés, situation pluviométrique (SPI), accès aux rubriques |
-| `atlas.html` | Les 3 atlas (71 planches) : galerie filtrable, visionneuse plein écran (flèches ← →, Échap), PDF à télécharger |
+| `atlas.html` | Les 3 atlas (71 planches) : galerie filtrable, visionneuse plein écran (flèches ← →, Échap) ; PDF « sera disponible bientôt » (désactivés le 21/12/2026, à la demande de la fédération) |
 | `carte.html` | Carte Leaflet : 12 indicateurs par commune, 4 822 unités sylvopastorales (7 thèmes), 6 rasters de l'atlas, repères (zone d'étude, routes, pistes, oueds, aires protégées, douars, placettes, points remarquables) |
 | `observatoire.html` | 3 onglets : sécheresse (SPI-3/6/12 mensuel par commune depuis 1981, export CSV) ; productivité fourragère (herbe, ligneux, glands, ajustement à la pluie) ; élevage (simulateur de capacité bovine + saisie des effectifs, taux de charge et déficit fourrager) |
 | `methodes.html` | Sources, méthodes, limites, téléchargements |

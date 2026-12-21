@@ -8,7 +8,7 @@
     [].forEach.call(ong.children, function (b) { b.classList.toggle('actif', b.dataset.id === courant.id); });
     cont.innerHTML = '<div class="atlas-tete"><img src="img/atlas/' + courant.id + '/couverture_v.jpg" alt="Couverture"><div class="txt"><h2 style="margin-top:0">' + courant.titre +
       '</h2><p class="note">' + courant.version + ' · ' + courant.planches.length + ' planches</p><p>' + courant.resume + '</p>' +
-      '<p><a class="btn plein" href="' + courant.pdf + '" download>Télécharger le PDF</a></p>' +
+      '<p><span class="btn plein" style="opacity:.6;cursor:not-allowed" aria-disabled="true" title="Le PDF de l\'atlas sera disponible bientôt">PDF : sera disponible bientôt</span></p>' +
       '<input class="recherche" id="filtre" type="search" placeholder="Filtrer les planches (ex. NDVI, glandée, carbone)"></div></div><div class="galerie" id="galerie"></div>';
     document.getElementById('filtre').addEventListener('input', function () { grille(this.value); });
     grille('');
